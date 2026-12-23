@@ -1,0 +1,30 @@
+<texture>
+    <meta>
+        <filename>ui_elements.png</filename>
+        <size width="1024" height="1024" />
+    </meta>
+
+    <slices>
+        <slice id="icon_pump" uvs="0px 768px 128px 128px" />
+        <slice id="icon_dropHose" uvs="128px 768px 128px 128px" />
+
+        <slice id="icon_drain" uvs="0px 896px 128px 128px" />
+        <slice id="icon_color" uvs="128px 896px 128px 128px" />
+        <slice id="icon_hose" uvs="256px 896px 128px 128px" />
+        <slice id="icon_delete" uvs="384px 896px 128px 128px" />
+        <slice id="icon_diameter" uvs="512px 896px 128px 128px" />
+        <slice id="icon_hosePallet" uvs="640px 896px 128px 128px" />
+        <slice id="icon_spawnHose" uvs="768px 896px 128px 128px" />
+        <slice id="icon_disconnect" uvs="896px 896px 128px 128px" />
+
+        <slice id="arrow" uvs="512px 0px 128px 128px" />
+        <slice id="warning" uvs="640px 128px 128px 128px" />
+        <slice id="horizontalBar_frame" uvs="768px 0 256px 128px" />
+        <slice id="horizontalBar_fill" uvs="768px 128px 256px 128px" />
+        <slice id="verticalBar_frame" uvs="0 0 256px 256px" />
+        <slice id="verticalBar_fill" uvs="256px 0 256px 256px" />
+        <slice id="hose" uvs="0px 256px 512px 128px" />
+        <slice id="pump" uvs="768px 256px 256px 256px" />
+        <slice id="pumpAnim" uvs="768px 512px 256px 256px" />
+    </slices>
+</texture>

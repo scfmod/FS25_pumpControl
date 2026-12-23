@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="105">
+    <author>scfmod</author>
+    <version>1.0.0.0</version>
+    <title>
+        <en>Pump Control</en>
+    </title>
+    <description>
+        <en>
+            <![CDATA[Pump Control - Extension mod for Pumps n' Hoses DLC]]>
+        </en>
+    </description>
+    <iconFilename>icon_pumpControl.png</iconFilename>
+
+    <multiplayer supported="true" />
+    <l10n filenamePrefix="l10n/l10n" />
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/main.lua" />
+    </extraSourceFiles>
+
+    <actions>
+        <action name="PUMP_TOGGLE_STATE" />
+        <action name="PUMP_TOGGLE_DIRECTION" />
+        <action name="PUMP_SELECT_FILLTYPE" />
+
+        <action name="WRENCH_DROP_HOSE" />
+        <action name="WRENCH_CONTEXT_MENU" />
+    </actions>
+
+    <inputBinding>
+        <!-- Pump -->
+        <actionBinding action="PUMP_TOGGLE_STATE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_o" index="1" />
+            <binding device="0_XINPUT_GAMEPAD" input="BUTTON_5 BUTTON_19" index="1" />
+        </actionBinding>
+
+        <actionBinding action="PUMP_TOGGLE_DIRECTION">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_comma" index="1" />
+            <binding device="0_XINPUT_GAMEPAD" input="BUTTON_5 BUTTON_4" index="1" />
+        </actionBinding>
+
+        <actionBinding action="PUMP_SELECT_FILLTYPE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_minus" index="1" />
+            <binding device="0_XINPUT_GAMEPAD" input="BUTTON_5 BUTTON_1" index="1" />
+        </actionBinding>
+
+        <!-- Wrench -->
+        <actionBinding action="WRENCH_DROP_HOSE">
+            <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_RIGHT" axisComponent="+" neutralInput="0" index="3" />
+            <binding device="0_XINPUT_GAMEPAD" input="BUTTON_5 BUTTON_19" axisComponent="+" neutralInput="0" index="1" />
+        </actionBinding>
+
+        <actionBinding action="WRENCH_CONTEXT_MENU">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_q" index="1" />
+            <binding device="0_XINPUT_GAMEPAD" input="BUTTON_5 BUTTON_4" index="1" />
+        </actionBinding>
+    </inputBinding>
+</modDesc>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<l10n>
+    <texts>
+        <text name="input_PUMP_TOGGLE_STATE" text="Toggle activate pump" />
+        <text name="input_PUMP_TOGGLE_DIRECTION" text="Toggle pump direction" />
+        <text name="input_PUMP_SELECT_FILLTYPE" text="Select pump liquid" />
+        <text name="input_WRENCH_CONTEXT_MENU" text="Open wrench menu" />
+        <text name="input_WRENCH_DROP_HOSE" text="Wrench drop hose" />
+
+        <text name="action_pumpActivate" text="Activate pump" />
+        <text name="action_pumpDeactivate" text="Deactivate pump" />
+        <text name="action_pumpResetDirection" text="Reset pump direction" />
+        <text name="action_pumpReverseDirection" text="Reverse pump direction" />
+        <text name="action_pumpToggleDirection" text="Toggle pump direction" />
+        <text name="action_pumpSelectFillType" text="Select liquid" />
+
+        <text name="action_wrenchContextMenu" text="Open menu" />
+
+        <text name="action_pickUpHose" text="Pick up hose" />
+        <text name="action_connectHoses" text="Connect hoses" />
+        <text name="action_disconnectHoses" text="Disconnect hoses" />
+        <text name="action_attachConnector" text="Attach hose" />
+        <text name="action_detachConnector" text="Detach and pick up" />
+        <text name="action_drainHose" text="Drain hose" />
+        <text name="action_dropHose" text="Drop hose" />
+
+        <text name="configuration_connector" text="Connector configuration" />
+        <text name="configuration_pump" text="Pump configuration" />
+
+        <text name="ui_warningAttachHoses" text="Attach hoses!" />
+        <text name="ui_warningInputEmpty" text="Input is empty" />
+        <text name="ui_warningInputWrongFilltype" text="Input is wrong filltype" />
+        <text name="ui_warningNoValidInput" text="No valid input found" />
+        <text name="ui_warningNoValidOutputs" text="No valid outputs found" />
+
+        <text name="ui_connector" text="Connector" />
+        <text name="ui_hose" text="Hose" />
+        <text name="ui_diameter" text="Diameter" />
+        <text name="ui_spawnHose" text="Spawn hose" />
+        <text name="ui_changeDiameter" text="Change diameter" />
+        <text name="ui_selectHoseDiameter" text="Select hose diameter" />
+        <text name="ui_drainLiquid" text="Drain liquid" />
+        <text name="ui_disconnectHose" text="Disconnect" />
+
+        <text name="ui_formatIncompatibleDiameters" text="%d&quot; hose does not fit a %d&quot; fitting" />
+        <text name="ui_formatMeters" text="%d meters" />
+        <text name="ui_formatInches" text="%d inches" />
+    </texts>
+</l10n>

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<HUD>
+    <BoxLayout profile="pumpHUD_layout">
+        <GuiElement profile="pumpHUD_load">
+            <Bitmap profile="pumpHUD_loadProgressBarBackground" />
+            <PCHUDProgressBarElement id="loadProgressBar" profile="pumpHUD_loadProgressBar">
+                <Bitmap profile="pumpHUD_loadProgressBarFill" />
+            </PCHUDProgressBarElement>
+            <Bitmap profile="pumpHUD_loadProgressBarFrame" />
+            <Text id="loadProgressBarText" profile="pumpHUD_loadProgressBarText" />
+        </GuiElement>
+
+
+        <GuiElement profile="pumpHUD_content">
+            <Bitmap id="inputHoseIcon" profile="pumpHUD_inputHose" />
+            <Bitmap id="outputHoseIcon" profile="pumpHUD_outputHose" />
+
+            <GuiElement id="inputElement" profile="pumpHUD_input">
+                <GuiElement profile="pumpHUD_inputFillUnit">
+                    <Bitmap profile="pumpHUD_fillUnitBackground" />
+
+                    <PCHUDProgressBarElement id="inputProgressBar" profile="pumpHUD_fillUnitProgressBar">
+                        <Bitmap profile="pumpHUD_fillUnitProgressBarFill" />
+                    </PCHUDProgressBarElement>
+
+                    <Bitmap profile="pumpHUD_fillUnitFrame" />
+                </GuiElement>
+            </GuiElement>
+
+            <GuiElement id="pumpElement" profile="pumpHUD_pump">
+                <Bitmap profile="pumpHUD_pumpIcon" />
+                <PCHUDAnimationElement id="pumpAnimation" profile="pumpHUD_pumpAnimation" />
+                <Bitmap id="pumpCirculation" profile="pumpHUD_pumpCirculationIcon" />
+            </GuiElement>
+
+            <BoxLayout profile="pumpHUD_outputsLayout">
+                <GuiElement id="outputElements[1]" profile="pumpHUD_output">
+                    <GuiElement profile="pumpHUD_outputFillUnit">
+                        <Bitmap profile="pumpHUD_fillUnitBackground" />
+
+                        <PCHUDProgressBarElement id="outputProgressBars[1]" profile="pumpHUD_fillUnitProgressBar">
+                            <Bitmap profile="pumpHUD_fillUnitProgressBarFill" />
+                        </PCHUDProgressBarElement>
+
+                        <Bitmap profile="pumpHUD_fillUnitFrame" />
+                    </GuiElement>
+                </GuiElement>
+
+                <GuiElement id="outputElements[2]" profile="pumpHUD_output">
+                    <GuiElement profile="pumpHUD_outputFillUnit">
+                        <Bitmap profile="pumpHUD_fillUnitBackground" />
+
+                        <PCHUDProgressBarElement id="outputProgressBars[2]" profile="pumpHUD_fillUnitProgressBar">
+                            <Bitmap profile="pumpHUD_fillUnitProgressBarFill" />
+                        </PCHUDProgressBarElement>
+
+                        <Bitmap profile="pumpHUD_fillUnitFrame" />
+                    </GuiElement>
+                </GuiElement>
+
+                <GuiElement id="outputElements[3]" profile="pumpHUD_output">
+                    <GuiElement profile="pumpHUD_outputFillUnit">
+                        <Bitmap profile="pumpHUD_fillUnitBackground" />
+
+                        <PCHUDProgressBarElement id="outputProgressBars[3]" profile="pumpHUD_fillUnitProgressBar">
+                            <Bitmap profile="pumpHUD_fillUnitProgressBarFill" />
+                        </PCHUDProgressBarElement>
+
+                        <Bitmap profile="pumpHUD_fillUnitFrame" />
+                    </GuiElement>
+                </GuiElement>
+
+                <GuiElement id="outputElements[4]" profile="pumpHUD_output">
+                    <GuiElement profile="pumpHUD_outputFillUnit">
+                        <Bitmap profile="pumpHUD_fillUnitBackground" />
+
+                        <PCHUDProgressBarElement id="outputProgressBars[4]" profile="pumpHUD_fillUnitProgressBar">
+                            <Bitmap profile="pumpHUD_fillUnitProgressBarFill" />
+                        </PCHUDProgressBarElement>
+
+                        <Bitmap profile="pumpHUD_fillUnitFrame" />
+                    </GuiElement>
+                </GuiElement>
+            </BoxLayout>
+        </GuiElement>
+
+
+        <GuiElement profile="pumpHUD_fillType">
+            <Bitmap id="fillTypeIcon" profile="pumpHUD_fillTypeIcon" />
+            <Text id="fillTypeText" profile="pumpHUD_fillTypeText" />
+        </GuiElement>
+
+
+    </BoxLayout>
+
+    <GuiProfiles>
+        <!-- Main HUD layout (BoxLayoutElement) -->
+        <Profile name="pumpHUD_layout" extends="baseReference" with="anchorTopCenter">
+            <!-- <Profile name="pumpHUD_layout" extends="baseReference" with="anchorBottomCenter"> -->
+            <size value="512px 360px" />
+            <position value="0 0" />
+
+            <imageColor value="0 0 0 0" />
+
+            <!-- <elementSpacing value="4dp" /> -->
+            <elementSpacing value="0" />
+            <fitFlowToElements value="true" />
+            <flowDirection value="vertical" />
+            <alignmentX value="center" />
+            <alignmentY value="top" />
+        </Profile>
+
+        <!-- Fill type icon and text -->
+        <Profile name="pumpHUD_fillType">
+            <size value="100% 80px" />
+            <margin value="0 -8px 0 0" />
+        </Profile>
+        <Profile name="pumpHUD_fillTypeIcon" extends="baseReference" with="anchorTopCenter">
+            <size value="48px 48px" />
+
+            <imageSliceId value="noSlice" />
+            <imageUVs value="0 0 1 1" />
+        </Profile>
+        <Profile name="pumpHUD_fillTypeText" extends="textDefault" with="anchorBottomCenter">
+            <size value="100% 32px" />
+            <textAlignment value="center" />
+            <text2Size value="15px" />
+            <text2Color value="$preset_colorBlack" />
+            <text2Offset value="-1px -1px" />
+            <textUpperCase value="true" />
+        </Profile>
+
+        <!-- Pump info content container -->
+        <Profile name="pumpHUD_content">
+            <!-- <size value="100% 224px" /> -->
+            <!-- <margin value="0 24px 0 0" /> -->
+            <size value="512px 128px" />
+        </Profile>
+
+        <!-- Input fill unit -->
+        <Profile name="pumpHUD_input" with="anchorMiddleLeft">
+            <size value="384px 128px" />
+        </Profile>
+        <Profile name="pumpHUD_inputHose" extends="baseReference" with="anchorMiddleLeft">
+            <size value="192px 56px" />
+            <position value="46px -32px" />
+            <imageSliceId value="pumpControl.hose" />
+        </Profile>
+
+        <Profile name="pumpHUD_inputFillUnit" with="anchorMiddleLeft">
+            <size value="128px 128px" />
+        </Profile>
+        <Profile name="pumpHUD_fillUnitBackground" extends="baseReference" with="anchorMiddleCenter">
+            <size value="100% 100%" />
+            <imageSliceId value="pumpControl.verticalBar_fill" />
+            <imageDisabledColor value="0.5 0.5 0.5 1" />
+        </Profile>
+        <Profile name="pumpHUD_fillUnitFrame" extends="baseReference" with="anchorMiddleCenter">
+            <size value="100% 100%" />
+            <imageSliceId value="pumpControl.verticalBar_frame" />
+        </Profile>
+        <Profile name="pumpHUD_fillUnitProgressBar" with="anchorMiddleCenter">
+            <size value="100% 100%" />
+            <isHorizontal value="false" />
+            <!-- <clipOffsetX value="0px" /> -->
+            <clipOffsetY value="4px" />
+        </Profile>
+        <Profile name="pumpHUD_fillUnitProgressBarFill" extends="baseReference" with="anchorStretchingYStretchingX">
+            <imageSliceId value="pumpControl.verticalBar_fill" />
+            <imageColor value="0.33716 0.55834 0.0003 0.8" />
+            <!-- <imageDisabledColor value="0 0 0 0" /> -->
+        </Profile>
+
+        <Profile name="pumpHUD_outputsLayout" extends="baseReference" with="anchorMiddleRight">
+            <size value="272px 128px" />
+            <position value="192px 0" />
+            <imageColor value="0 0 0 0" />
+
+            <elementSpacing value="0" />
+            <fitFlowToElements value="true" />
+            <flowDirection value="horizontal" />
+            <alignmentX value="right" />
+            <alignmentY value="middle" />
+        </Profile>
+
+        <!-- Output fill unit -->
+        <Profile name="pumpHUD_output">
+            <size value="64px 128px" />
+        </Profile>
+        <Profile name="pumpHUD_outputHose" extends="pumpHUD_inputHose" with="anchorMiddleRight">
+            <position value="-46px 0" />
+        </Profile>
+        <Profile name="pumpHUD_outputFillUnit" extends="pumpHUD_inputFillUnit" with="anchorMiddleRight"></Profile>
+
+
+        <!-- Pump status & animation -->
+        <Profile name="pumpHUD_pump" with="anchorMiddleCenter">
+            <size value="128px 128px" />
+        </Profile>
+
+        <Profile name="pumpHUD_pumpAnimation" extends="baseReference" with="anchorStretchingYStretchingX">
+            <imageSliceId value="pumpControl.pumpAnim" />
+            <imageColor value="1 1 1 0.9" />
+            <animationSpeed value="10" />
+        </Profile>
+        <Profile name="pumpHUD_pumpIcon" extends="baseReference" with="anchorStretchingYStretchingX">
+            <imageSliceId value="pumpControl.pump" />
+            <imageColor value="1 1 1 1" />
+        </Profile>
+        <Profile name="pumpHUD_pumpCirculationIcon" extends="baseReference" with="anchorMiddleCenter">
+            <size value="50% 50%" />
+            <imageSliceId value="pumpControl.warning" />
+        </Profile>
+
+
+        <!-- Pump load progress bar -->
+        <Profile name="pumpHUD_load">
+            <size value="100% 32px" />
+        </Profile>
+
+        <Profile name="pumpHUD_loadProgressBar" with="anchorTopCenter">
+            <size value="128px 64px" />
+            <!-- <position value="0 36px" /> -->
+            <!-- <size value="96px 24px" /> -->
+        </Profile>
+
+        <Profile name="pumpHUD_loadProgressBarBackground" extends="baseReference" with="anchorTopCenter">
+            <size value="128px 64px" />
+            <!-- <position value="0 36px" /> -->
+            <imageSliceId value="pumpControl.horizontalBar_fill" />
+        </Profile>
+
+        <Profile name="pumpHUD_loadProgressBarFrame" extends="baseReference" with="anchorTopCenter">
+            <size value="128px 64px" />
+            <!-- <position value="0 36px" /> -->
+
+            <imageSliceId value="pumpControl.horizontalBar_frame" />
+            <imageColor value="1 1 1 1" />
+        </Profile>
+        <Profile name="pumpHUD_loadProgressBarFill" extends="baseReference" with="anchorStretchingYStretchingX">
+            <imageSliceId value="pumpControl.horizontalBar_fill" />
+            <!-- <imageColor value="$preset_fs25_colorGreen" /> -->
+            <imageColor value="0.33716 0.55834 0.0003 0.8" />
+        </Profile>
+
+        <Profile name="pumpHUD_loadProgressBarText" extends="textDefault" with="anchorBottomCenter">
+            <size value="100% 32px" />
+            <textAlignment value="center" />
+            <text2Size value="15px" />
+            <text2Color value="$preset_colorBlack" />
+            <text2Offset value="-1px -1px" />
+            <visible value="false" />
+        </Profile>
+    </GuiProfiles>
+</HUD>

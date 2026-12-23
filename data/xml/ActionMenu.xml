@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer" />
+
+    <Bitmap id="dialogElement" profile="pcActionMenu_dialogBg">
+
+        <Bitmap profile="inner_circle">
+            <Bitmap profile="selectedItemImage" id="itemImage" />
+            <Text profile="selectedItemTitle" id="itemTitle" text="" />
+            <Text profile="selectedItemText" id="itemText" text="" />
+
+            <Bitmap profile="pcActionMenu_innerSeparatorLine" />
+        </Bitmap>
+
+        <PCRadialMenu profile="action_wheel" id="radialMenu" onClick="onClickMenuItem" onSelectionChange="onMenuSelectionChanged">
+            <Bitmap name="background" profile="wheel_background" />
+
+            <GuiElement profile="test_wrapper">
+                <Bitmap name="segment" profile="menu_test" />
+            </GuiElement>
+
+            <Bitmap name="itemTemplate" profile="radialMenuItemImage" />
+        </PCRadialMenu>
+    </Bitmap>
+
+    <GUIProfiles>
+        <Profile name="pcActionMenu_dialogBg" extends="fs25_dialogBg">
+            <size value="720px 840px" />
+            <imageColor value="0 0 0 0" />
+        </Profile>
+
+        <Profile name="pcActionMenu_innerSeparatorLine" extends="baseReference" with="anchorMiddleCenter">
+            <size value="256px 1px" />
+            <position value="0 -18px" />
+
+            <imageColor value="1 1 1 0.025" />
+        </Profile>
+
+
+        <!--  -->
+
+        <Profile name="radialMenuItemImage" extends="baseReference" with="anchorMiddleCenter">
+            <!-- <size value="64px 64px" /> -->
+            <size value="48px 48px" />
+
+            <!-- <imageColor value="$preset_fs25_colorGreen" /> -->
+            <imageColor value="1 1 1 1" />
+            <imageSelectedColor value="$preset_fs25_colorGreen" />
+            <imageDisabledColor value="1 1 1 0.1" />
+        </Profile>
+
+        <Profile name="selectedItemImage" extends="baseReference" with="anchorMiddleCenter">
+            <position value="0 64px" />
+            <!-- <size value="64px 64px" /> -->
+            <size value="96px 96px" />
+            <imageSliceId value="noSlice" />
+
+            <imageColor value="1 1 1 0.4" />
+        </Profile>
+
+        <Profile name="selectedItemTitle" extends="textDefault" with="anchorMiddleCenter">
+            <textAutoWidth value="true" />
+            <textSize value="18px" />
+            <textColor value="1 1 1 0.5" />
+            <textDisabledColor value="1 1 1 0.25" />
+        </Profile>
+
+        <Profile name="selectedItemText" extends="textDefault" with="anchorMiddleCenter">
+            <position value="0 -32px" />
+            <textAutoWidth value="true" />
+            <textSize value="18px" />
+            <!-- <textColor value="1 1 1 0.5" /> -->
+            <textColor value="$preset_fs25_colorGreen" />
+            <textDisabledColor value="1 1 1 0.1" />
+        </Profile>
+
+        <!-- <Profile name="inner_circle" with="anchorMiddleCenter">
+            <size value="256px 256px" />
+            <imageFilename value="g_actionMenuCircleFilename" />
+            <imageColor value="0.01 0.01 0.01 0.99" />
+            <imageSliceId value="noSlice" />
+        </Profile> -->
+        <Profile name="inner_circle" extends="baseReference" with="anchorMiddleCenter">
+            <!-- <size value="256px 256px" /> -->
+            <size value="280px 280px" />
+            <!-- <imageFilename value="g_actionMenuCircleFilename" /> -->
+            <imageColor value="0.025 0.025 0.025 0.99" />
+            <!-- <imageSliceId value="noSlice" /> -->
+        </Profile>
+
+        <Profile name="action_wheel" with="anchorMiddleCenter">
+            <size value="640px 640px" />
+            <handleFocus value="false" />
+
+            <numSegments value="8" />
+            <iconRadius value="184px" />
+
+            <segmentBorderColor value="0.025 0.025 0.025 1" />
+            <segmentBorderWidth value="3dp" />
+
+            <!-- <segmentActiveColor value="0.33716 0.55834 0.0003 1" /> -->
+            <segmentActiveColor value="0.33716 0.55834 0.0003 0.025" />
+            <segmentInactiveColor value="0 0 0 0" />
+            <segmentDisabledColor value="0 0 0 0" />
+
+            <selectItemSound value="HOVER" />
+            <actionSound value="CLICK" />
+            <categorySound value="CLICK" />
+
+            <!-- <debugDisableMask value="true" /> -->
+
+            <!-- <hasFrame value="true" />
+            <frameThickness value="1dp 1dp 1dp 1dp" />
+            <frameTopColor value="$preset_fs25_colorMainHighlight" />
+            <frameRightColor value="$preset_fs25_colorMainHighlight" />
+            <frameBottomColor value="$preset_fs25_colorMainHighlight" />
+            <frameLeftColor value="$preset_fs25_colorMainHighlight" /> -->
+        </Profile>
+
+        <Profile name="wheel_background" extends="baseReference" with="anchorStretchingYStretchingX">
+            <!-- <imageColor value="1 1 1 0.85" /> -->
+            <imageColor value="0.01 0.01 0.01 1" />
+        </Profile>
+
+        <Profile name="test_wrapper" with="anchorTopCenter">
+            <size value="640px 320px" />
+            <position value="0 0" />
+        </Profile>
+
+        <Profile name="menu_test" extends="baseReference" with="anchorBottomCenter">
+            <!-- <size value="512px 320px" /> -->
+
+            <!-- 1/4 size (quarter of circle) -->
+            <!-- <size value="640px 320px" /> -->
+
+            <!-- 1/8 size -->
+            <!-- <size value="256px 320px" /> -->
+
+            <!-- 1/16 size -->
+            <!-- <size value="128px 320px" /> -->
+
+            <imageFilename value="g_actionMenuSelectorFilename" />
+            <imageSliceId value="noSlice" />
+            <imageUVs value="0 0 1 1" />
+            <imageColor value="1 0.3 0 1" />
+            <!-- <imageSize value="0.1 1" /> -->
+            <!-- <imageRotation value="90" /> -->
+
+        </Profile>
+    </GUIProfiles>
+</GUI>

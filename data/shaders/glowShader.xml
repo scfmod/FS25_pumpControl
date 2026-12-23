@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomShader version="5">
+    <Parameters>
+        <Parameter name="lightControl" target="lightControl" type="float" group="base" defaultValue="1.0" minValue="0.0" maxValue="20.0" description="X - glowing intensity, can go above 1\nin STATIC_LIGHT mesh completely black while value is below -1, used to shut display completely off independent of diffuse map" />
+        <Parameter name="colorScale" target="colorScale" type="float3" group="base" defaultValue="1 1 1" minValue="0 0 0" maxValue="1 1 1" />
+    </Parameters>
+
+    <UvUsages>
+        <UvUsage textureName="baseMap" uvType="uv0" uvScale="1.0" />
+        <UvUsage textureName="mEmissiveMap" uvType="uv0" uvScale="1.0" />
+    </UvUsages>
+
+    <Textures>
+        <Texture name="mEmissiveMap" group="emissiveMap" defaultColorProfile="sRGB" defaultFilename="$data/shared/materialHolders/defaultGlow_diffuse.png" />
+    </Textures>
+
+    <VertexAttributes>
+        <VertexAttribute name="uv1" group="uv1Attr" />
+        <VertexAttribute name="uv2" group="uv2Attr" />
+        <VertexAttribute name="color" group="colorAttr" />
+    </VertexAttributes>
+
+    <LodLevel startDistance="0">
+        <CodeInjections>
+            <CodeInjection position="CONFIG_DEFINES">
+<![CDATA[
+#if defined( ALPHA_BLENDED )  // only for alpha blended materials
+    #undef FOG_INSCATTERING   // only apply the fog extinction
+    #define DISABLE_SPECULAR  // also remove specular
+#endif
+]]>
+            </CodeInjection>
+            <CodeInjection position="OBJECT_PARAMETERS">
+<![CDATA[
+    float lightControl; // glowing intensity, can go above 1
+    float3 colorScale; // extra color control
+    float lightTypeBitMask;
+    float3 lightTypeSpeed;
+]]>
+            </CodeInjection>
+            <CodeInjection position="FS_GLOBALS">
+<![CDATA[
+    float4 gEmissiveColor;
+    float3 gDiffuseColor;
+    float  gAlpha;
+    float  gLightControl;
+    bool   gIsEmissiveActivated;
+]]>
+            </CodeInjection>
+            <CodeInjection position="VS_OUTPUT">
+<![CDATA[
+            float2 projPositionZW     : TEXCOORDn;
+            float2 texCoord1          : TEXCOORDn;
+]]>
+            </CodeInjection>
+            <CodeInjection position="VS_END">
+<![CDATA[
+/**
+            Out.projPositionZW = Out.position.zw;
+            Out.position.z = Out.position.w;
+
+            Out.texCoord1 = convertDefaultTexCoords(In, object, In.texCoords1.xy);
+*/
+]]>
+            </CodeInjection>
+            <CodeInjection position="START_FS">
+<![CDATA[
+    globals.gEmissiveColor = float4(1.0,1.0,1.0,1.0);
+    globals.gDiffuseColor  = float3(1.0,1.0,1.0);
+    globals.gAlpha = 1.0;
+    globals.gLightControl = object.lightControl;
+    //
+    // Environment Conditions control
+    // set to 1 or 0, depends on "Wheater Required Mask"
+    // for example can be visible only at "Night" (object will be rendered and instance.visibility will be set to 1.0)
+    // Note: if you want you object to be visible at "Day" -> set "Render Invisible" to true
+    //       in this case object will be rendered, but instance.visibility will be set to 0.0
+    //
+    globals.gLightControl *= instance.visibility;
+    //
+    {
+        float2 uvToCheck = In.vs.defaultTexCoords.xy;
+        #if defined(MULTI_TYPE)
+            uvToCheck = In.vs.albedoMapTexCoord2.xy;
+        #endif
+        globals.gIsEmissiveActivated = globals.gLightControl > 0.0 && uvToCheck.x > 0.0;
+    }
+    //
+
+    float4 mBaseMap = tex2DSample(baseMap, ALBEDO_MAP_SAMPLER, In.vs.defaultTexCoords).xyzw;
+
+    globals.gEmissiveColor = mBaseMap.rgba;
+    globals.gDiffuseColor  = mBaseMap.rgb;
+    
+    // DEFAULT BEHAVIOUR
+    globals.gEmissiveColor.xyzw = mBaseMap.xyzw;
+    globals.gDiffuseColor.rgb = mBaseMap.rgb;
+
+
+    globals.gEmissiveColor.xyz *= object.colorScale.rgb;
+
+]]>
+            </CodeInjection>
+            <CodeInjection position="EMISSIVE_FS">
+<![CDATA[
+if ( globals.gIsEmissiveActivated ){
+
+    #if defined(EMISSIVE_MAP)
+        emissiveColor.rgb *= globals.gEmissiveColor.xyz;
+    #else
+        // DEFAULT BEHAVIOUR
+        emissiveColor.rgb = globals.gEmissiveColor.xyz;
+    #endif
+
+    float mLightControl = globals.gLightControl;
+    #if GPU_PROFILE < GPU_PROFILE_MEDIUM
+        mLightControl = saturate(mLightControl);
+    #endif
+    emissiveColor *= mLightControl;
+    emissiveColor *= globals.gEmissiveColor.w;
+    #if defined(MULTIPLY_SSAO)
+        emissiveColor *= (ssao * ssao); // the same as pow(ssao, 2.0)
+    #endif
+}
+]]>
+            </CodeInjection>
+            <CodeInjection position="POST_GLOSS_COLOR_FS">
+<![CDATA[
+#if defined( DISABLE_SPECULAR )
+    #if defined( SPECULAR )
+        #undef SPECULAR
+    #endif
+#endif
+]]>
+            </CodeInjection>
+            <CodeInjection position="ALPHA_FS">
+<![CDATA[
+#if defined(ALPHA_BLENDED) || defined(ALPHA_TESTED)
+    // alpha *= globals.gAlpha;
+#endif
+#if defined(ALPHA_BLENDED)
+    reflectingLightingScale = alpha;
+#endif
+]]>
+            </CodeInjection>
+            <CodeInjection position="FINAL_POS_FS">
+<![CDATA[
+#if defined( ADDITIVE_BLENDING )
+    #if defined(ALPHA_BLENDED)
+        oColor.a = 0.0;
+    #endif
+#endif
+]]>
+            </CodeInjection>
+        </CodeInjections>
+    </LodLevel>
+</CustomShader>

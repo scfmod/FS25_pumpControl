@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer" />
+    <Bitmap profile="pcSpawnDialog_dialogFullscreenBg" id="dialogBg" />
+    <GuiElement profile="pcSpawnDialog_dialogBg" id="dialogElement">
+        <ThreePartBitmap profile="fs25_dialogBgMiddleSmall" />
+        <ThreePartBitmap profile="fs25_dialogBgTopSmall" />
+        <ThreePartBitmap profile="fs25_dialogBgBottom" />
+        <GuiElement profile="fs25_dialogContentContainer">
+            <Text profile="fs25_dialogTitle" id="dialogTitleElement" position="0px -40px" text="$l10n_ui_spawnHose" />
+            <Text profile="fs25_dialogText" id="dialogTextElement" position="0px -80px" />
+
+            <BoxLayout profile="pcSpawnDialog_layout">
+                <Text text="$l10n_infohud_length" profile="pcSpawnDialog_text" />
+                <MultiTextOption profile="pcSpawnDialog_optionDialogMultiTextOption" id="lengthOptionElement" focusInit="onOpen">
+                    <Text profile="pcSpawnDialog_multiTextOptionText" width="400px" name="text" />
+                </MultiTextOption>
+
+                <Text text="$l10n_ui_diameter" profile="pcSpawnDialog_text" />
+                <MultiTextOption profile="pcSpawnDialog_optionDialogMultiTextOption" id="diameterOptionElement">
+                    <Text profile="pcSpawnDialog_multiTextOptionText" width="400px" name="text" />
+                </MultiTextOption>
+
+                <Text text="Connector type" profile="pcSpawnDialog_text" />
+                <MultiTextOption profile="pcSpawnDialog_optionDialogMultiTextOption" id="typeOptionElement">
+                    <Text profile="pcSpawnDialog_multiTextOptionText" width="400px" name="text" />
+                </MultiTextOption>
+
+                <Text text="$l10n_configuration_color" profile="pcSpawnDialog_text" />
+                <Bitmap profile="pcSpawnDialog_color" id="colorElement" />
+            </BoxLayout>
+        </GuiElement>
+        <BoxLayout profile="fs25_dialogButtonBox" id="buttonsPC">
+            <Button profile="buttonBack" text="$l10n_button_back" onClick="onClickBack" id="noButton" />
+            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
+            <Button profile="buttonActivate" text="$l10n_button_changeColor" onClick="onClickPickColor" id="colorButton" />
+            <Bitmap profile="fs25_dialogButtonBoxSeparator" />
+            <Button profile="buttonOK" text="$l10n_button_ok" onClick="onClickOk" id="yesButton" />
+        </BoxLayout>
+    </GuiElement>
+    <GUIProfiles>
+        <Profile name="pcSpawnDialog_dialogFullscreenBg" extends="dialogFullscreenBg">
+            <imageColor value="0 0 0 0" />
+        </Profile>
+        <Profile name="pcSpawnDialog_dialogBg" extends="fs25_optionDialogBg">
+            <height value="660px" />
+            <width value="560px" />
+        </Profile>
+        <Profile name="pcSpawnDialog_layout" extends="baseReference" with="anchorBottomCenter">
+            <size value="320px 500px" />
+            <imageColor value="0 0 0 0" />
+
+            <elementSpacing value="0" />
+            <fitFlowToElements value="true" />
+            <flowDirection value="vertical" />
+            <alignmentX value="left" />
+            <alignmentY value="top" />
+        </Profile>
+        <Profile name="pcSpawnDialog_text" extends="textDefault">
+            <size value="100% 42px" />
+            <margin value="0 32px 0 0" />
+        </Profile>
+
+        <Profile name="pcSpawnDialog_optionDialogMultiTextOption" extends="fs25_optionDialogMultiTextOption">
+            <width value="320px" />
+        </Profile>
+
+        <Profile name="pcSpawnDialog_multiTextOptionText" extends="fs25_multiTextOptionText">
+            <textUpperCase value="false" />
+        </Profile>
+
+        <Profile name="pcSpawnDialog_color" extends="baseReference">
+            <size value="48px 48px" />
+            <imageColor value="1 1 1 1" />
+        </Profile>
+    </GUIProfiles>
+</GUI>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="helperShapes.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.0.13"/>
+  </Asset>
+
+  <Files>
+    <File fileId="3" filename="$data/shaders/glowShader.xml"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="glow_mat" materialId="127" diffuseColor="0.501961 0.501961 0.501961 1" specularColor="0 1 1" customShaderId="3" customShaderVariation="additive_colorScale">
+      <CustomParameter name="colorScale" value="0 1 0"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="helperShapes.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <Shape name="connector_big" rotation="-90 -0 0" scale="1.27059 1 1.27059" shapeId="1" nodeId="91" castsShadows="true" receiveShadows="true" materialIds="127"/>
+    <Shape name="connector_small" rotation="-90 -0 0" shapeId="1" nodeId="92" castsShadows="true" receiveShadows="true" materialIds="127"/>
+  </Scene>
+
+</i3D>

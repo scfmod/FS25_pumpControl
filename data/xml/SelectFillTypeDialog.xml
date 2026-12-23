@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
+    <GuiElement profile="newLayer" />
+
+    <Bitmap id="dialogElement" profile="pcFillTypeDialog_dialogBg">
+        <Text position="0 -32px" profile="pcFillTypeDialog_dialogTitle" text="Select fill type" />
+
+        <GuiElement profile="pcFillTypeDialog_dialogContent">
+            <SmoothList profile="pcFillTypeDialog_list" id="list" focusInit="onOpen" onDoubleClick="onItemDoubleClick">
+                <ListItem profile="pcFillTypeDialog_listItem">
+                    <Bitmap name="image" profile="pcFillTypeDialog_listItemImage" />
+                    <Text name="name" profile="pcFillTypeDialog_listItemText" />
+                </ListItem>
+            </SmoothList>
+
+            <ThreePartBitmap profile="fs25_subCategoryListSliderBox">
+                <Slider dataElementId="list" profile="pcFillTypeDialog_listSlider" hideParentWhenEmpty="true" />
+            </ThreePartBitmap>
+
+            <!-- <Bitmap profile="tfSelectMaterial_listShadowTop" />
+            <Bitmap profile="tfSelectMaterial_listShadowBottom" /> -->
+        </GuiElement>
+
+        <BoxLayout profile="pcFillTypeDialog_dialogButtonBox">
+            <Button id="backButton" onClick="onClickBack" profile="buttonBack" text="$l10n_button_cancel" />
+            <Button id="applyButton" onClick="onClickApply" profile="buttonOK" text="$l10n_button_apply" />
+        </BoxLayout>
+    </Bitmap>
+
+    <GuiProfiles>
+        <Profile name="pcFillTypeDialog_dialogTitle" extends="fs25_dialogTitle">
+            <textSize value="18px" />
+        </Profile>
+
+        <Profile name="pcFillTypeDialog_listSlider" extends="fs25_listSlider">
+            <sliderImageColor value="$preset_fs25_colorGreen" />
+            <startImageColor value="$preset_fs25_colorGreen" />
+            <endImageColor value="$preset_fs25_colorGreen" />
+        </Profile>
+
+        <Profile name="pcFillTypeDialog_dialogButtonBox" extends="fs25_dialogButtonBox" with="anchorBottomCenter">
+            <width value="420px" />
+            <height value="80px" />
+            <position value="-16px 4px" />
+            <absoluteSizeOffset value="0 0" />
+            <numFlows value="2" />
+            <lateralFlowSize value="38px" />
+        </Profile>
+
+        <Profile name="pcFillTypeDialog_dialogBg" extends="fs25_dialogBg">
+            <size value="420px 760px" />
+            <imageColor value="0.018 0.018 0.018 1" />
+        </Profile>
+
+        <Profile name="pcFillTypeDialog_dialogContent" with="anchorBottomCenter">
+            <size value="372px 600px" />
+            <position value="0 80px" />
+        </Profile>
+
+        <Profile name="pcFillTypeDialog_list" extends="list" with="anchorTopLeft">
+            <size value="372px 600px" />
+
+            <wrapAround value="true" />
+            <isHorizontalList value="false" />
+            <listItemSpacing value="2px" />
+        </Profile>
+
+        <Profile name="pcFillTypeDialog_listItem" with="anchorTopStretchingX">
+            <height value="56px" />
+
+            <imageSliceId value="gui.colorPreset" />
+            <imageSelectedSliceId value="gui.colorPreset" />
+            <imageColor value="1 1 1 0.005" />
+            <imageSelectedColor value="1 1 1 0.025" />
+        </Profile>
+
+        <Profile name="pcFillTypeDialog_listItemImage" extends="baseReference" with="anchorMiddleLeft">
+            <size value="32px 32px" />
+            <position value="10px -1px" />
+
+            <imageUVs value="0 0 1 1" />
+            <imageSliceId value="noSlice" />
+            <imageColor value="1 1 1 0.5" />
+            <imageSelectedColor value="1 1 1 1" />
+        </Profile>
+
+        <Profile name="pcFillTypeDialog_listItemText" extends="fs25_textDarkHighlight" with="anchorMiddleLeft">
+            <size value="200px 32px" />
+            <position value="56px 0" />
+            <textAutoWidth value="true" />
+
+            <textColor value="1 1 1 0.5" />
+            <textSelectedColor value="1 1 1 1" />
+        </Profile>
+    </GuiProfiles>
+</GUI>

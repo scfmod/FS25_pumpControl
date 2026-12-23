@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<HUD offsetY="64px" paddingX="16px">
+    <GuiElement id="container" profile="wrenchHUD_container">
+        <BoxLayout id="boxLayout" profile="wrenchHUD_layout">
+            <Bitmap id="textItem" profile="wrenchHUD_layoutTextItem">
+                <Text id="text" profile="wrenchHUD_text" />
+            </Bitmap>
+
+            <Bitmap id="titleItem" profile="wrenchHUD_layoutTitleItem">
+                <Text id="title" profile="wrenchHUD_title" />
+            </Bitmap>
+
+            <Bitmap id="iconArrow" profile="wrenchHUD_arrowIcon" />
+        </BoxLayout>
+
+        <Bitmap id="diameterItem" profile="wrencHUD_diameterItem">
+            <Text id="diameter" profile="wrenchHUD_diameterText" />
+        </Bitmap>
+    </GuiElement>
+
+    <GuiProfiles>
+        <Profile name="wrenchHUD_container">
+            <size value="128px 64px" />
+        </Profile>
+
+        <Profile name="wrencHUD_diameterItem" extends="baseReference" with="anchorBottomRight">
+            <size value="32px 32px" />
+            <position value="36px 32px" />
+
+            <!-- <imageColor value="0.871 0.058 0 1" /> -->
+            <imageColor value="0.025 0.025 0.025 0.95" />
+        </Profile>
+
+        <Profile name="wrenchHUD_diameterText" extends="textDefault" with="anchorMiddleCenter">
+            <size value="32px 32px" />
+
+            <textSize value="16px" />
+            <textAlignment value="center" />
+            <textMaxWidth value="32px" />
+        </Profile>
+
+
+        <Profile name="wrencHUD_diameterItemLarge" extends="wrencHUD_diameterItem">
+            <!-- <position value="-38px 48px" /> -->
+
+            <!-- <size value="64px 64px" /> -->
+            <!-- <size value="68px 68px" />
+            <position value="-74px 32px" /> -->
+        </Profile>
+
+        <Profile name="wrenchHUD_diameterTextLarge" extends="wrenchHUD_diameterText">
+            <!-- <size value="42px 42px" />
+            <textSize value="18px" />
+            <textMaxWidth value="42px" /> -->
+        </Profile>
+
+
+        <Profile name="wrenchHUD_layout" extends="baseReference" with="anchorMiddleCenter">
+            <size value="128px 64px" />
+
+            <imageColor value="0 0 0 0" />
+            <alignmentX value="center" />
+            <alignmentY value="bottom" />
+            <flowDirection value="vertical" />
+        </Profile>
+
+        <Profile name="wrenchHUD_layoutTitleItem" extends="baseReference">
+            <size value="100% 32px" />
+
+            <imageColor value="$preset_fs25_colorGreen" />
+            <imageDisabledColor value="0.708 0.038 0.038 1" />
+        </Profile>
+
+        <Profile name="wrenchHUD_title" extends="textDefault" with="anchorMiddleCenter">
+            <size value="100% 32px" />
+
+            <textColor value="0 0 0 1" />
+            <textSize value="15px" />
+            <textBold value="true" />
+            <textAlignment value="center" />
+            <textAutoWidth value="true" />
+            <textUpperCase value="true" />
+        </Profile>
+
+        <Profile name="wrenchHUD_layoutTextItem" extends="wrenchHUD_layoutTitleItem">
+            <size value="100% 36px" />
+            <margin value="0 0 0 4px" />
+
+            <imageColor value="0.025 0.025 0.025 0.95" />
+            <imageDisabledColor value="0.025 0.025 0.025 0.95" />
+
+            <!-- <hasFrame value="true" />
+            <frameThickness value="0 4dp 0 0" />
+            <frameTopColor value="$preset_fs25_colorGreen" /> -->
+        </Profile>
+
+        <Profile name="wrenchHUD_text" extends="textDefault" with="anchorMiddleCenter">
+            <textColor value="1 1 1 1" />
+            <textSize value="15px" />
+            <textAlignment value="center" />
+            <textAutoWidth value="true" />
+        </Profile>
+
+        <Profile name="wrenchHUD_arrowIcon" extends="baseReference" with="anchorMiddleCenter">
+            <size value="32px 32px" />
+
+            <imageColor value="$preset_fs25_colorGreen" />
+            <imageSliceId value="pumpControl.arrow" />
+
+            <imageDisabledColor value="0.708 0.038 0.038 1" />
+        </Profile>
+    </GuiProfiles>
+</HUD>
